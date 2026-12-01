@@ -76,6 +76,9 @@ a {
   color: inherit;
   text-decoration: none;
 }
+.hero h1 .hl {
+  color: var(--gold);
+}
 
 .w {
   max-width: 1160px;
