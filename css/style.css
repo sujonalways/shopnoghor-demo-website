@@ -1,3 +1,6 @@
+/* ==========================================================================
+   ১. বিদ্যমান রঙ ও ভ্যারিয়েবল (Existing Colors Preserved Exactly)
+   ========================================================================== */
 :root {
   --g: #12382a;
   --g2: #1c4d39;
@@ -38,7 +41,12 @@
   --ph2: #223a2d;
 }
 
-* {
+/* ==========================================================================
+   ২. বেস স্টাইল ও বাংলা টাইপোগ্রাফি (Base & Typography)
+   ========================================================================== */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
 }
@@ -52,8 +60,10 @@ body {
   font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
   background: var(--bg);
   color: var(--ink);
-  line-height: 1.7;
+  line-height: 1.75;
   font-size: 17px;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
 }
 
 body::before {
@@ -69,17 +79,25 @@ h1,
 h2,
 h3 {
   font-family: "Noto Serif Bengali", Georgia, serif;
-  line-height: 1.35;
+  line-height: 1.38;
+  font-weight: 700;
 }
 
 a {
   color: inherit;
   text-decoration: none;
 }
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
 .hero h1 .hl {
   color: var(--gold);
 }
 
+/* কন্টেইনার ও সেকশন স্পেসিং */
 .w {
   max-width: 1160px;
   margin: 0 auto;
@@ -87,7 +105,19 @@ a {
 }
 
 section {
-  padding: 72px 0;
+  padding: 84px 0;
+}
+
+.alt-bg {
+  background: var(--ph2);
+}
+
+.tight-top {
+  padding-top: 24px;
+}
+
+.no-top {
+  padding-top: 0;
 }
 
 h2 {
@@ -98,24 +128,31 @@ h2 {
 .sub {
   color: var(--mut);
   max-width: 560px;
-  margin-bottom: 32px;
+  margin-bottom: 34px;
 }
 
+/* ==========================================================================
+   ৩. বাটন ও অ্যাক্সেসিবিলিটি (Buttons & Focus)
+   ========================================================================== */
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
   background: var(--gold);
   color: #2a1d02;
   font: 600 16px inherit;
   font-family: inherit;
-  padding: 13px 26px;
+  padding: 12px 26px;
   border-radius: 999px;
   border: 0;
   cursor: pointer;
-  transition: transform 0.15s;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn:hover {
   transform: translateY(-2px);
+  box-shadow: 0 8px 20px #0003;
 }
 
 .btn.o {
@@ -129,19 +166,27 @@ h2 {
   outline-offset: 3px;
 }
 
+/* ==========================================================================
+   ৪. ঘোষণা বার ও স্টিকি নেভবার (Announcement Bar & Sticky Navbar)
+   ========================================================================== */
 .bar {
   background: var(--gold);
   color: #2a1d02;
   text-align: center;
   font-size: 15px;
-  padding: 7px 40px;
+  padding: 8px 44px;
   position: relative;
 }
 
 .bar button {
   position: absolute;
   right: 10px;
-  top: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
   background: none;
   border: 0;
   font-size: 22px;
@@ -155,18 +200,23 @@ header {
   z-index: 50;
   background: var(--g);
   color: #fff;
+  transition: box-shadow 0.25s ease;
+}
+
+header.scrolled {
+  box-shadow: 0 8px 24px #0003;
 }
 
 .nav {
   display: flex;
   align-items: center;
   gap: 18px;
-  height: 68px;
+  height: 70px;
 }
 
 .logo {
   font:
-    700 22px "Noto Serif Bengali",
+    700 23px "Noto Serif Bengali",
     serif;
   color: var(--gold);
   margin-right: auto;
@@ -174,12 +224,14 @@ header {
 
 .nav nav {
   display: flex;
-  gap: 20px;
-  font-size: 15px;
+  gap: 22px;
+  font-size: 15.5px;
 }
 
 .nav nav a {
-  opacity: 0.85;
+  opacity: 0.88;
+  padding: 6px 2px;
+  transition: opacity 0.2s, color 0.2s;
 }
 
 .nav nav a:hover {
@@ -187,17 +239,22 @@ header {
   color: var(--gold);
 }
 
-.nav .btn {
-  padding: 9px 20px;
+.nav .nav-cta {
+  min-height: 40px;
+  padding: 8px 20px;
   font-size: 15px;
 }
 
 .burger {
   display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
   background: none;
   border: 0;
   color: #fff;
-  font-size: 28px;
+  font-size: 26px;
   cursor: pointer;
 }
 
@@ -205,14 +262,15 @@ header {
   .nav nav {
     display: none;
     position: absolute;
-    top: 68px;
+    top: 70px;
     left: 0;
     right: 0;
     background: var(--g);
+    box-shadow: 0 12px 28px #0004;
     flex-direction: column;
     gap: 0;
     padding: 8px 20px 20px;
-    max-height: calc(100vh - 68px);
+    max-height: calc(100vh - 70px);
     overflow: auto;
   }
 
@@ -222,15 +280,21 @@ header {
 
   .nav nav a {
     padding: 14px 0;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
     border-bottom: 1px solid #ffffff22;
     font-size: 18px;
   }
 
   .burger {
-    display: block;
+    display: inline-flex;
   }
 }
 
+/* ==========================================================================
+   ৫. হিরো সেকশন ও ৩ ছবির স্ট্রিপ (Hero & Feature Strip)
+   ========================================================================== */
 .hero {
   background:
     radial-gradient(
@@ -241,33 +305,54 @@ header {
     ),
     linear-gradient(135deg, #12382a, #0b241b);
   color: #fff;
-  padding: 96px 0 120px;
+  padding: 100px 0 132px;
+}
+
+/* হিরো লেখার হালকা ফেড-ইন অ্যানিমেশন */
+.hero-in {
+  animation: heroFade 0.8s ease-out both;
+}
+
+@keyframes heroFade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .hero h1 {
-  font-size: clamp(32px, 6.4vw, 64px);
+  font-size: clamp(30px, 6vw, 62px);
+  line-height: 1.32;
   max-width: 780px;
   margin-bottom: 18px;
 }
 
 .hero p {
-  max-width: 520px;
-  opacity: 0.88;
+  max-width: 540px;
+  opacity: 0.9;
   margin-bottom: 30px;
 }
 
-.hero .btn + .btn {
-  margin-left: 10px;
+.hero-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
 }
 
 .strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: -70px;
+  gap: 18px;
+  margin-top: -74px;
   position: relative;
 }
 
+/* ছবি ও শিমার প্লেসহোল্ডার */
 .ph {
   background: linear-gradient(
     100deg,
@@ -277,7 +362,7 @@ header {
   );
   background-size: 300% 100%;
   animation: sh 1.6s linear infinite;
-  border-radius: 14px;
+  border-radius: 16px;
   position: relative;
   overflow: hidden;
 }
@@ -290,11 +375,20 @@ header {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 0.6s;
+  transition: opacity 0.55s ease;
 }
 
 .ph.ok i {
   opacity: 1;
+}
+
+.ph i img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
 }
 
 @keyframes sh {
@@ -309,17 +403,20 @@ header {
   box-shadow: 0 12px 30px #0003;
 }
 
+/* ==========================================================================
+   ৬. বাজেট ও প্যাকেজ বিল্ডার (Budget Builder)
+   ========================================================================== */
 .builder {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 22px;
-  padding: 28px;
+  padding: 30px;
   box-shadow: 0 14px 40px #0001;
 }
 
 .builder p {
   font:
-    600 clamp(20px, 3.4vw, 28px) "Noto Serif Bengali",
+    600 clamp(19px, 3.4vw, 28px) "Noto Serif Bengali",
     serif;
   line-height: 2.2;
 }
@@ -348,11 +445,14 @@ header {
   font-size: 16px;
 }
 
+/* ==========================================================================
+   ৭. সার্ভিস ফিল্টার ও কার্ড (Services & Cards)
+   ========================================================================== */
 .chips {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 24px;
+  margin-bottom: 26px;
 }
 
 .chip {
@@ -361,9 +461,15 @@ header {
   color: var(--ink);
   font: 500 15px inherit;
   font-family: inherit;
-  padding: 7px 16px;
+  min-height: 42px;
+  padding: 8px 18px;
   border-radius: 999px;
   cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.chip:hover {
+  transform: translateY(-1px);
 }
 
 .chip[aria-pressed="true"] {
@@ -374,15 +480,23 @@ header {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
 }
 
+/* সার্ভিস, প্যাকেজ ও রিভিউ কার্ডের কমন স্টাইল */
 .card {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 18px;
   overflow: hidden;
+  box-shadow: 0 8px 24px #0001;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px #0003;
 }
 
 .card .ph {
@@ -390,37 +504,66 @@ header {
   aspect-ratio: 4/3;
 }
 
+.card:hover .ph i img {
+  transform: scale(1.06);
+}
+
 .card div.t {
-  padding: 14px 16px;
+  padding: 16px 18px;
 }
 
 .card h3 {
   font-size: 19px;
+  margin-bottom: 4px;
 }
 
 .card small {
   color: var(--mut);
 }
 
+/* ==========================================================================
+   ৮. প্যাকেজ কার্ড (Packages — মাঝের কার্ড হাইলাইট করা)
+   ========================================================================== */
 .pk {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 22px;
   align-items: stretch;
+  padding-top: 10px;
 }
 
 .pk .card {
-  padding: 26px;
+  padding: 28px 26px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
+  position: relative;
+  overflow: visible;
 }
 
 .pk .hl {
   background: var(--g);
   color: #fff;
-  border-color: var(--g);
-  transform: scale(1.03);
+  border: 3px solid var(--gold);
+  box-shadow: 0 18px 42px #0003;
+  transform: scale(1.04);
+}
+
+.pk .hl:hover {
+  transform: scale(1.04) translateY(-6px);
+}
+
+.badge {
+  position: absolute;
+  top: -14px;
+  right: 22px;
+  background: var(--gold);
+  color: #2a1d02;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 999px;
+  box-shadow: 0 6px 14px #0003;
 }
 
 .pk .price {
@@ -433,28 +576,154 @@ header {
 .pk ul {
   padding-left: 20px;
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
+/* ==========================================================================
+   ৯. গ্যালারি গ্রিড ও লাইটবক্স (Gallery Grid & Lightbox)
+   ========================================================================== */
 .mas {
-  columns: 4 200px;
-  column-gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
 }
 
 .mas .ph {
-  margin-bottom: 14px;
-  break-inside: avoid;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 20px #0001;
+  cursor: zoom-in;
+  padding: 0;
+  width: 100%;
+  display: block;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+.mas .ph:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px #0003;
+}
+
+.mas .ph:hover i img {
+  transform: scale(1.07);
+}
+
+/* লাইটবক্স পপআপ (কোনো নতুন রঙ ছাড়াই বিদ্যমান #0b241b ও var(--g) ব্যবহার) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0b241b;
+  opacity: 0.94;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lb-fig {
+  position: relative;
+  z-index: 1;
+  max-width: min(880px, 92vw);
+  width: 100%;
+  text-align: center;
+}
+
+.lb-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 74vh;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  background: var(--g);
+  box-shadow: 0 20px 50px #0004;
+}
+
+.lb-stage img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lb-cap {
+  color: #fff;
+  margin-top: 14px;
+  font-size: 16px;
+}
+
+.lb-close,
+.lb-nav {
+  position: fixed;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff88;
+  background: var(--g);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lb-close:hover,
+.lb-nav:hover {
+  background: var(--gold);
+  color: #2a1d02;
+  border-color: var(--gold);
+}
+
+.lb-close {
+  top: max(16px, env(safe-area-inset-top, 16px));
+  right: 16px;
+}
+
+.lb-prev {
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lb-next {
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ==========================================================================
+   ১০. পরিসংখ্যান, রিভিউ ও জেলা তালিকা (Stats, Reviews & Districts)
+   ========================================================================== */
 .stats {
   background: var(--g);
   color: #fff;
 }
 
-.stats .w {
+.stats .stats-w {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
   text-align: center;
+  padding-top: 52px;
+  padding-bottom: 52px;
 }
 
 .stats b {
@@ -468,43 +737,93 @@ header {
 .rv {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: 20px;
 }
 
 .rv .card {
-  padding: 22px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rv .card::before {
+  content: "“";
+  font-family: "Noto Serif Bengali", Georgia, serif;
+  font-size: 48px;
+  line-height: 1;
+  color: var(--gold);
+  margin-bottom: -10px;
 }
 
 .rv q {
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .dist {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
 
 .dist span {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 5px 14px;
+  padding: 6px 15px;
   font-size: 15px;
+}
+
+/* ==========================================================================
+   ১১. সাধারণ প্রশ্ন ও বুকিং ফর্ম (FAQ & Booking Form)
+   ========================================================================== */
+.faq-w {
+  max-width: 780px;
+}
+
+.faq-list {
+  margin-top: 24px;
 }
 
 details {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 14px 18px;
-  margin-bottom: 10px;
+  border-radius: 14px;
+  padding: 6px 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 18px #0001;
 }
 
 summary {
   cursor: pointer;
   font-weight: 600;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "+";
+  font-size: 22px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+details[open] summary::after {
+  content: "−";
+}
+
+details p {
+  color: var(--mut);
+  padding-bottom: 12px;
 }
 
 .cta {
@@ -513,13 +832,21 @@ summary {
   text-align: center;
   border-radius: 26px;
   padding: 56px 22px;
+  margin-bottom: 48px;
+  box-shadow: 0 14px 36px #0001;
+}
+
+.cta p {
+  opacity: 0.85;
+  margin-bottom: 0;
 }
 
 form {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 16px;
   max-width: 760px;
+  margin: 0 auto;
 }
 
 form .f {
@@ -530,6 +857,7 @@ form input,
 form select,
 form textarea {
   width: 100%;
+  min-height: 46px;
   font: inherit;
   padding: 12px 14px;
   border-radius: 10px;
@@ -542,6 +870,7 @@ form label {
   font-size: 15px;
   color: var(--mut);
   display: block;
+  margin-bottom: 5px;
 }
 
 .err {
@@ -559,11 +888,19 @@ form label {
   display: none;
 }
 
+/* ==========================================================================
+   ১২. ফুটার ও ফ্লোটিং বাটন (Footer & Floating Social)
+   ========================================================================== */
 footer {
   background: var(--g);
   color: #ffffffcc;
-  padding: 40px 0 90px;
+  padding: 44px 0 96px;
   font-size: 15px;
+}
+
+.ft-brand {
+  color: var(--gold);
+  font-size: 20px;
 }
 
 .soc {
@@ -596,9 +933,37 @@ footer {
   fill: #fff;
 }
 
+/* ==========================================================================
+   ১৩. স্ক্রল রিভিল ও মোবাইল রেসপনসিভ (Scroll Reveal & Mobile-First)
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 960px) {
+  .mas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 @media (max-width: 760px) {
+  .w {
+    padding: 0 16px;
+  }
+
   section {
-    padding: 52px 0;
+    padding: 54px 0;
+  }
+
+  .hero {
+    padding: 72px 0 100px;
   }
 
   .strip,
@@ -615,34 +980,78 @@ footer {
     display: none;
   }
 
-  .stats .w {
+  .builder {
+    padding: 22px 18px;
+  }
+
+  .stats .stats-w {
     grid-template-columns: 1fr 1fr;
+    padding-top: 40px;
+    padding-bottom: 40px;
   }
 
   .pk .hl {
     transform: none;
   }
 
+  .pk .hl:hover {
+    transform: translateY(-6px);
+  }
+
+  .mas {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
   form {
     grid-template-columns: 1fr;
   }
 
-  .hero .btn + .btn {
-    margin: 10px 0 0;
-  }
-
   .logo {
-    font-size: 19px;
+    font-size: 20px;
   }
 
-  .nav .btn {
+  .nav .nav-cta {
     display: none;
+  }
+
+  .lb-prev,
+  .lb-next {
+    top: auto;
+    bottom: 20px;
+    transform: none;
+  }
+
+  .lb-prev {
+    left: calc(50% - 60px);
+  }
+
+  .lb-next {
+    right: calc(50% - 60px);
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-btns .btn {
+    width: 100%;
+  }
+
+  .builder input {
+    width: 8ch;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }

@@ -4,80 +4,116 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description"
+        content="স্বপ্নঘর ইভেন্টস — সারা বাংলাদেশের ৬৪ জেলায় বিয়ে, গায়ে হলুদ, রিসেপশন, জন্মদিন ও কর্পোরেট অনুষ্ঠান।">
     <title>স্বপ্নঘর ইভেন্টস — বিয়ে, অনুষ্ঠান ও ক্যাটারিং</title>
+
+    <!-- Google Fonts: বাংলা শিরোনামের জন্য Noto Serif Bengali এবং লেখার জন্য Hind Siliguri -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;700&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap">
     <link rel="stylesheet" href="./css/style.css">
 </head>
 
 <body>
-    <div class="bar" id="bar">ডিসেম্বর–জানুয়ারির তারিখ দ্রুত ভরে যাচ্ছে, আজই আপনার তারিখ ধরে রাখুন<button
-            aria-label="বন্ধ করুন" onclick="bar.remove()">×</button></div>
-    <header>
+    <!-- উপরের ঘোষণা বার (Announcement Bar) -->
+    <div class="bar" id="bar">
+        <span>ডিসেম্বর–জানুয়ারির তারিখ দ্রুত ভরে যাচ্ছে, আজই আপনার তারিখ ধরে রাখুন</span>
+        <button type="button" id="barClose" aria-label="বন্ধ করুন">×</button>
+    </div>
+
+    <!-- স্টিকি নেভিগেশন বার (Sticky Navbar) -->
+    <header id="header">
         <div class="w nav">
             <a class="logo" href="#top">স্বপ্নঘর</a>
-            <nav id="menu"><a href="#home">হোম</a><a href="#services">সার্ভিস</a><a href="#packages">প্যাকেজ</a><a
-                    href="#gallery">গ্যালারি</a><a href="#reviews">রিভিউ</a><a href="#faq">FAQ</a><a
-                    href="#book">যোগাযোগ</a></nav>
-            <a class="btn" href="#book">Book Your Date</a>
-            <button class="burger" id="bg" aria-label="মেনু" aria-expanded="false">☰</button>
+
+            <!-- মূল মেনু (ডেস্কটপ ও মোবাইল) -->
+            <nav id="menu" aria-label="মূল নেভিগেশন">
+                <a href="#home">হোম</a>
+                <a href="#services">সার্ভিস</a>
+                <a href="#packages">প্যাকেজ</a>
+                <a href="#gallery">গ্যালারি</a>
+                <a href="#reviews">রিভিউ</a>
+                <a href="#faq">FAQ</a>
+                <a href="#book">যোগাযোগ</a>
+            </nav>
+
+            <a class="btn nav-cta" href="#book">Book Your Date</a>
+            <button type="button" class="burger" id="bg" aria-label="মেনু" aria-expanded="false"
+                aria-controls="menu">☰</button>
         </div>
     </header>
 
     <main id="top">
-        <div class="hero" id="home">
-            <div class="w">
+        <!-- হিরো সেকশন (Hero Section) -->
+        <section class="hero" id="home">
+            <div class="w hero-in">
                 <h1>আপনার <span class="hl">স্বপ্নের দিনটা</span> হোক ঠিক যেমন ভেবেছিলেন।</h1>
-                <p>ডিজাইন থেকে আয়োজন পর্যন্ত এক টিম, এক দায়িত্ব। সারা বাংলাদেশের ৬৪ জেলায় বিয়ে, গায়ে হলুদ, রিসেপশন,
-                    জন্মদিন ও কর্পোরেট অনুষ্ঠান।</p>
-                <a class="btn" href="#book">Book Your Date</a><a class="btn o" href="#gallery">আমাদের কাজ দেখুন</a>
+                <p>ডিজাইন থেকে আয়োজন পর্যন্ত এক টিম, এক দায়িত্ব। সারা বাংলাদেশের ৬৪ জেলায় বিয়ে, গায়ে হলুদ,
+                    রিসেপশন, জন্মদিন ও কর্পোরেট অনুষ্ঠান।</p>
+                <div class="hero-btns">
+                    <a class="btn" href="#book">Book Your Date</a>
+                    <a class="btn o" href="#gallery">আমাদের কাজ দেখুন</a>
+                </div>
             </div>
-        </div>
+        </section>
+
+        <!-- হিরোর নিচে ৩ ছবির স্ট্রিপ (Hero Feature Strip) -->
         <div class="w">
             <div class="strip" id="strip"></div>
         </div>
 
-        <section>
+        <!-- ইন্টারেক্টিভ বাজেট ও প্যাকেজ বিল্ডার (Package Builder) -->
+        <section class="tight-top reveal">
             <div class="w">
                 <div class="builder">
-                    <p>আমার <select id="ev">
+                    <p>আমার <select id="ev" aria-label="অনুষ্ঠানের ধরন">
                             <option>বিয়ে</option>
                             <option>রিসেপশন</option>
                             <option>গায়ে হলুদ</option>
                             <option>মেহেদী</option>
                             <option>জন্মদিন</option>
                             <option>কর্পোরেট ইভেন্ট</option>
-                        </select> হবে <select id="vn">
+                        </select> হবে <select id="vn" aria-label="অনুষ্ঠানের স্থান">
                             <option>ইনডোরে</option>
                             <option>আউটডোরে</option>
                             <option>ইনডোর-আউটডোর দুটোই</option>
                         </select>। বাজেট <input id="bd" inputmode="numeric" value="200000" aria-label="বাজেট"> টাকা।</p>
-                    <div class="sug" id="sug"></div>
-                    <button class="btn" id="go">প্যাকেজ সাজিয়ে দিন</button>
+                    <div class="sug" id="sug" aria-live="polite"></div>
+                    <button type="button" class="btn" id="go">প্যাকেজ সাজিয়ে দিন</button>
                 </div>
             </div>
         </section>
 
-        <section id="services" style="padding-top:20px">
+        <!-- সার্ভিস সেকশন (Services Section) -->
+        <section id="services" class="tight-top reveal">
             <div class="w">
                 <h2>যা যা আমরা সামলাই</h2>
                 <p class="sub">প্রতিটা অনুষ্ঠানের নিজস্ব গল্প আছে। আমরা শুনি, তারপর সাজাই।</p>
-                <div class="chips" id="chips"><button class="chip" aria-pressed="true" data-c="all">সব</button><button
-                        class="chip" aria-pressed="false" data-c="w">বিয়ের আয়োজন</button><button class="chip"
-                        aria-pressed="false" data-c="p">পার্টি ও অনুষ্ঠান</button><button class="chip"
-                        aria-pressed="false" data-c="c">কর্পোরেট</button><button class="chip" aria-pressed="false"
-                        data-c="m">মিডিয়া ও খাবার</button></div>
+
+                <!-- ক্যাটাগরি ফিল্টার বাটন -->
+                <div class="chips" id="chips" role="group" aria-label="সার্ভিস ক্যাটাগরি">
+                    <button type="button" class="chip" aria-pressed="true" data-c="all">সব</button>
+                    <button type="button" class="chip" aria-pressed="false" data-c="w">বিয়ের আয়োজন</button>
+                    <button type="button" class="chip" aria-pressed="false" data-c="p">পার্টি ও অনুষ্ঠান</button>
+                    <button type="button" class="chip" aria-pressed="false" data-c="c">কর্পোরেট</button>
+                    <button type="button" class="chip" aria-pressed="false" data-c="m">মিডিয়া ও খাবার</button>
+                </div>
+
+                <!-- জাভাস্ক্রিপ্ট দিয়ে সার্ভিস কার্ডগুলো এখানে যুক্ত হবে -->
                 <div class="grid" id="sv"></div>
             </div>
         </section>
 
-        <section id="packages" style="background:var(--ph2)">
+        <!-- প্যাকেজ সেকশন (Packages Section) -->
+        <section id="packages" class="alt-bg reveal">
             <div class="w">
                 <h2>শুরু করার জায়গা</h2>
                 <p class="sub">তিনটা ধাপে প্যাকেজ। চূড়ান্ত দাম আপনার চাহিদা অনুযায়ী লিখিত কোটেশনে জানানো হয়।</p>
                 <div class="pk">
-                    <div class="card">
+                    <!-- প্যাকেজ ১ -->
+                    <article class="card">
                         <h3>ঘরোয়া আয়োজন</h3>
                         <div class="price">৳ ৮০,০০০ থেকে</div>
                         <ul>
@@ -85,9 +121,13 @@
                             <li>ফুলের সাজ</li>
                             <li>এক জন ফটোগ্রাফার</li>
                             <li>১০০ জন পর্যন্ত বসার ব্যবস্থা</li>
-                        </ul><a class="btn" href="#book">কোটেশন নিন</a>
-                    </div>
-                    <div class="card hl">
+                        </ul>
+                        <a class="btn" href="#book">কোটেশন নিন</a>
+                    </article>
+
+                    <!-- প্যাকেজ ২: মাঝের প্যাকেজ সবচেয়ে জনপ্রিয় হিসেবে হাইলাইট করা -->
+                    <article class="card hl">
+                        <span class="badge">সবচেয়ে জনপ্রিয়</span>
                         <h3>পুরো উৎসব</h3>
                         <div class="price">৳ ২,৫০,০০০ থেকে</div>
                         <ul>
@@ -95,9 +135,12 @@
                             <li>থিম ডেকোরেশন ও লাইটিং</li>
                             <li>ফটো ও সিনেমাটোগ্রাফি</li>
                             <li>ক্যাটারিং ও সাউন্ড</li>
-                        </ul><a class="btn" href="#book">এই প্যাকেজ নিন</a>
-                    </div>
-                    <div class="card">
+                        </ul>
+                        <a class="btn" href="#book">এই প্যাকেজ নিন</a>
+                    </article>
+
+                    <!-- প্যাকেজ ৩ -->
+                    <article class="card">
                         <h3>রাজকীয় আয়োজন</h3>
                         <div class="price">৳ ৬,০০,০০০ থেকে</div>
                         <ul>
@@ -105,22 +148,26 @@
                             <li>ড্রোন ও হাইলাইট ফিল্ম</li>
                             <li>সম্পূর্ণ ইভেন্ট ম্যানেজমেন্ট</li>
                             <li>অতিথি সমন্বয় টিম</li>
-                        </ul><a class="btn" href="#book">কোটেশন নিন</a>
-                    </div>
+                        </ul>
+                        <a class="btn" href="#book">কোটেশন নিন</a>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section id="gallery">
+        <!-- গ্যালারি সেকশন (Gallery Section) -->
+        <section id="gallery" class="reveal">
             <div class="w">
                 <h2>আমাদের তোলা মুহূর্ত</h2>
                 <p class="sub">ছবি স্ক্রল করার সাথে সাথে লোড হয়, তাই পেজ খোলার সময় অপেক্ষা করতে হয় না।</p>
+                <!-- জাভাস্ক্রিপ্ট দিয়ে গ্যালারি গ্রিড এখানে তৈরি হবে -->
                 <div class="mas" id="ms"></div>
             </div>
         </section>
 
-        <div class="stats">
-            <div class="w" style="padding-top:44px;padding-bottom:44px">
+        <!-- পরিসংখ্যান সেকশন (Stats Counter) -->
+        <div class="stats reveal">
+            <div class="w stats-w">
                 <div><b data-n="1000000">০</b>টাকার বেশি আয়োজন সামলানো</div>
                 <div><b data-n="300">০</b>সম্পন্ন অনুষ্ঠান</div>
                 <div><b data-n="64">০</b>জেলায় সার্ভিস</div>
@@ -128,22 +175,30 @@
             </div>
         </div>
 
-        <section id="reviews">
+        <!-- রিভিউ সেকশন (Client Reviews) -->
+        <section id="reviews" class="reveal">
             <div class="w">
                 <h2>যাঁরা আমাদের সাথে ছিলেন</h2>
                 <p class="sub">নমুনা রিভিউ, আসল কাজের পর আপনার ক্লায়েন্টদের কথা বসবে।</p>
                 <div class="rv">
-                    <div class="card"><q>বিয়ের দিন আমাকে কিছুই ভাবতে হয়নি। মঞ্চ ছিল ছবির মতো।</q><b>আয়েশা, ঢাকা</b>
-                    </div>
-                    <div class="card"><q>গায়ে হলুদের সাজ আর সময়মতো সব কাজ দেখে সবাই অবাক।</q><b>তানভীর, চট্টগ্রাম</b>
-                    </div>
-                    <div class="card"><q>কোম্পানির বার্ষিক অনুষ্ঠান একদম পেশাদারভাবে হয়েছে।</q><b>রুমানা, সিলেট</b>
-                    </div>
+                    <article class="card">
+                        <q>বিয়ের দিন আমাকে কিছুই ভাবতে হয়নি। মঞ্চ ছিল ছবির মতো।</q>
+                        <b>আয়েশা, ঢাকা</b>
+                    </article>
+                    <article class="card">
+                        <q>গায়ে হলুদের সাজ আর সময়মতো সব কাজ দেখে সবাই অবাক।</q>
+                        <b>তানভীর, চট্টগ্রাম</b>
+                    </article>
+                    <article class="card">
+                        <q>কোম্পানির বার্ষিক অনুষ্ঠান একদম পেশাদারভাবে হয়েছে।</q>
+                        <b>রুমানা, সিলেট</b>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section style="padding-top:0">
+        <!-- ৬৪ জেলা কভারেজ সেকশন (Districts Coverage) -->
+        <section class="no-top reveal">
             <div class="w">
                 <h2>ঢাকার বাইরেও আমরা আছি</h2>
                 <p class="sub">৬৪ জেলাতেই আমাদের টিম পৌঁছে যায়।</p>
@@ -151,75 +206,119 @@
             </div>
         </section>
 
-        <section id="faq" style="background:var(--ph2)">
-            <div class="w" style="max-width:780px">
-                <h2>সাধারণ প্রশ্ন</h2><br>
-                <details>
-                    <summary>কত দিন আগে বুকিং দিতে হবে?</summary>
-                    <p>বিয়ের মৌসুমে অন্তত দুই থেকে তিন মাস আগে। ছোট অনুষ্ঠানে এক মাস আগেও সম্ভব।</p>
-                </details>
-                <details>
-                    <summary>প্যাকেজের দাম কি বদলানো যায়?</summary>
-                    <p>হ্যাঁ। আপনার বাজেট ও চাহিদা অনুযায়ী আমরা লিখিত কোটেশন দিই।</p>
-                </details>
-                <details>
-                    <summary>ঢাকার বাইরে কি সার্ভিস পাওয়া যায়?</summary>
-                    <p>হ্যাঁ, ৬৪ জেলাতেই। যাতায়াত খরচ কোটেশনে আলাদা দেখানো হয়।</p>
-                </details>
+        <!-- সাধারণ প্রশ্ন সেকশন (FAQ Section) -->
+        <section id="faq" class="alt-bg reveal">
+            <div class="w faq-w">
+                <h2>সাধারণ প্রশ্ন</h2>
+                <div class="faq-list">
+                    <details>
+                        <summary>কত দিন আগে বুকিং দিতে হবে?</summary>
+                        <p>বিয়ের মৌসুমে অন্তত দুই থেকে তিন মাস আগে। ছোট অনুষ্ঠানে এক মাস আগেও সম্ভব।</p>
+                    </details>
+                    <details>
+                        <summary>প্যাকেজের দাম কি বদলানো যায়?</summary>
+                        <p>হ্যাঁ। আপনার বাজেট ও চাহিদা অনুযায়ী আমরা লিখিত কোটেশন দিই।</p>
+                    </details>
+                    <details>
+                        <summary>ঢাকার বাইরে কি সার্ভিস পাওয়া যায়?</summary>
+                        <p>হ্যাঁ, ৬৪ জেলাতেই। যাতায়াত খরচ কোটেশনে আলাদা দেখানো হয়।</p>
+                    </details>
+                </div>
             </div>
         </section>
 
-        <section id="book">
+        <!-- বুকিং ফর্ম সেকশন (Booking Form Section) -->
+        <section id="book" class="reveal">
             <div class="w">
-                <div class="cta" style="margin-bottom:56px">
+                <div class="cta">
                     <h2>তারিখটা আমাদের জানান, বাকিটা আমাদের দায়িত্ব</h2>
-                    <p style="opacity:.85;margin-bottom:22px">নিচের ফর্ম পূরণ করুন, আমরা ২৪ ঘণ্টার মধ্যে ফোন করব।</p>
+                    <p>নিচের ফর্ম পূরণ করুন, আমরা ২৪ ঘণ্টার মধ্যে ফোন করব।</p>
                 </div>
                 <form id="fm" novalidate>
-                    <div><label for="n">আপনার নাম</label><input id="n" autocomplete="name">
-                        <div class="err"></div>
+                    <div>
+                        <label for="n">আপনার নাম</label>
+                        <input id="n" autocomplete="name">
+                        <div class="err" aria-live="polite"></div>
                     </div>
-                    <div><label for="p">মোবাইল নম্বর</label><input id="p" inputmode="tel" placeholder="০১XXXXXXXXX"
-                            autocomplete="tel">
-                        <div class="err"></div>
+                    <div>
+                        <label for="p">মোবাইল নম্বর</label>
+                        <input id="p" inputmode="tel" placeholder="০১XXXXXXXXX" autocomplete="tel">
+                        <div class="err" aria-live="polite"></div>
                     </div>
-                    <div><label for="d">অনুষ্ঠানের তারিখ</label><input id="d" type="date">
-                        <div class="err"></div>
+                    <div>
+                        <label for="d">অনুষ্ঠানের তারিখ</label>
+                        <input id="d" type="date">
+                        <div class="err" aria-live="polite"></div>
                     </div>
-                    <div><label for="t">অনুষ্ঠানের ধরন</label><select id="t">
+                    <div>
+                        <label for="t">অনুষ্ঠানের ধরন</label>
+                        <select id="t">
                             <option>বিয়ে</option>
                             <option>রিসেপশন</option>
                             <option>গায়ে হলুদ</option>
                             <option>জন্মদিন</option>
                             <option>কর্পোরেট</option>
-                        </select></div>
-                    <div class="f"><label for="m">কিছু বলতে চান?</label><textarea id="m" rows="3"></textarea></div>
-                    <div class="f"><button class="btn" type="submit">বুকিং অনুরোধ পাঠান</button></div>
-                    <div class="ok-msg" id="okm" role="status">ধন্যবাদ! আপনার অনুরোধ নেওয়া হয়েছে। (এটি ডেমো, আসল সাইটে
-                        এখানে ডাটা সেভ হবে)</div>
+                        </select>
+                    </div>
+                    <div class="f">
+                        <label for="m">কিছু বলতে চান?</label>
+                        <textarea id="m" rows="3"></textarea>
+                    </div>
+                    <div class="f">
+                        <button class="btn" type="submit">বুকিং অনুরোধ পাঠান</button>
+                    </div>
+                    <div class="ok-msg" id="okm" role="status" aria-live="polite">ধন্যবাদ! আপনার অনুরোধ নেওয়া হয়েছে।
+                        (এটি ডেমো, আসল সাইটে এখানে ডাটা সেভ হবে)</div>
                 </form>
             </div>
         </section>
     </main>
 
+    <!-- ফুটার (Footer) -->
     <footer>
-        <div class="w"><b style="color:var(--gold);font-size:20px">স্বপ্নঘর ইভেন্টস</b><br>এটি একটি ডেমো ওয়েবসাইট। নাম,
-            ফোন ও ছবি নমুনা মাত্র।<br>ফোন: ০১৭XX-XXXXXX · ইমেইল: hello@example.com</div>
+        <div class="w">
+            <b class="ft-brand">স্বপ্নঘর ইভেন্টস</b><br>
+            এটি একটি ডেমো ওয়েবসাইট। নাম, ফোন ও ছবি নমুনা মাত্র।<br>
+            ফোন: ০১৭XX-XXXXXX · ইমেইল: hello@example.com
+        </div>
     </footer>
 
-    <div class="soc"><a href="https://wa.me/8801700000000" target="_blank" rel="noopener" aria-label="WhatsApp"
-            style="background:#25D366"><svg viewBox="0 0 24 24">
+    <!-- ফ্লোটিং সোশ্যাল ও হোয়াটসঅ্যাপ বাটন (আগের স্ট্যান্ডার্ড লুক রাখা হয়েছে) -->
+    <div class="soc" aria-label="যোগাযোগের মাধ্যম">
+        <a href="https://wa.me/8801700000000" target="_blank" rel="noopener" aria-label="WhatsApp"
+            style="background:#25D366">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
                     d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-            </svg></a><a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"
-            style="background:#1877F2"><svg viewBox="0 0 24 24">
+            </svg>
+        </a>
+        <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"
+            style="background:#1877F2">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
                     d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-            </svg></a><a href="https://m.me/" target="_blank" rel="noopener" aria-label="Messenger"
-            style="background:linear-gradient(135deg,#00B2FF,#006AFF 60%,#A033FF)"><svg viewBox="0 0 24 24">
+            </svg>
+        </a>
+        <a href="https://m.me/" target="_blank" rel="noopener" aria-label="Messenger"
+            style="background:linear-gradient(135deg,#00B2FF,#006AFF 60%,#A033FF)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
                     d="M.001 11.639C.001 4.949 5.241 0 12.001 0S24 4.95 24 11.639c0 6.689-5.24 11.638-12 11.638-1.21 0-2.38-.16-3.47-.46a.96.96 0 00-.64.05l-2.39 1.05a.96.96 0 01-1.35-.85l-.07-2.14a.97.97 0 00-.32-.68A11.39 11.389 0 01.002 11.64zm8.32-2.19l-3.52 5.6c-.35.53.32 1.139.82.75l3.79-2.87c.26-.2.6-.2.87 0l2.8 2.1c.84.63 2.04.4 2.6-.48l3.52-5.59c.35-.53-.32-1.13-.82-.75l-3.79 2.87c-.25.2-.6.2-.86 0l-2.8-2.1a1.8 1.8 0 00-2.61.49z" />
-            </svg></a></div>
+            </svg>
+        </a>
+    </div>
+
+    <!-- গ্যালারি লাইটবক্স পপআপ (Gallery Lightbox) -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true"
+        aria-label="ছবি বড় করে দেখুন">
+        <button type="button" class="lb-close" id="lbClose" aria-label="বন্ধ করুন">×</button>
+        <button type="button" class="lb-prev" id="lbPrev" aria-label="আগের ছবি">‹</button>
+        <figure class="lb-fig">
+            <div class="lb-stage" id="lbStage"></div>
+            <figcaption class="lb-cap" id="lbCaption"></figcaption>
+        </figure>
+        <button type="button" class="lb-next" id="lbNext" aria-label="পরের ছবি">›</button>
+    </div>
 
     <script src="./js/app.js"></script>
 </body>
